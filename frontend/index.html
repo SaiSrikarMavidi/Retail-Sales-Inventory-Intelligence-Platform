@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">📊</span>
+            <span class="brand-name">RetailIQ</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Overview</a></li>
+            <li><a href="inventory.html">Inventory Alerts</a></li>
+            <li><a href="performance.html">Store Performance</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Sales Overview</h1>
+            <p class="subtitle">Real-time KPIs powered by the Retail Analytics API</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label for="start-date">From</label>
+                <input type="date" id="start-date" value="2011-01-01">
+            </div>
+            <div class="filter-group">
+                <label for="end-date">To</label>
+                <input type="date" id="end-date" value="2011-12-09">
+            </div>
+            <div class="filter-group">
+                <label for="country-filter">Country</label>
+                <select id="country-filter">
+                    <option value="">All Countries</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="EIRE">Ireland</option>
+                    <option value="Netherlands">Netherlands</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="loadDashboard()">Apply Filters</button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card loading">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-value" id="kpi-revenue">—</div>
+                <div class="kpi-label">Total Revenue</div>
+            </div>
+            <div class="kpi-card loading">
+                <div class="kpi-icon">🧾</div>
+                <div class="kpi-value" id="kpi-orders">—</div>
+                <div class="kpi-label">Total Orders</div>
+            </div>
+            <div class="kpi-card loading">
+                <div class="kpi-icon">👥</div>
+                <div class="kpi-value" id="kpi-customers">—</div>
+                <div class="kpi-label">Unique Customers</div>
+            </div>
+            <div class="kpi-card loading">
+                <div class="kpi-icon">🛒</div>
+                <div class="kpi-value" id="kpi-aov">—</div>
+                <div class="kpi-label">Avg Order Value</div>
+            </div>
+        </div>
+
+        <!-- Top Products Table -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>Top 10 Products by Revenue</h2>
+                <div class="badge">Live from API</div>
+            </div>
+            <div id="products-loading" class="loading-message">Loading products...</div>
+            <table class="data-table" id="products-table" style="display:none">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Stock Code</th>
+                        <th>Product Name</th>
+                        <th>Total Revenue</th>
+                        <th>Quantity Sold</th>
+                    </tr>
+                </thead>
+                <tbody id="products-tbody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Chart section -->
+        <div class="section-card">
+            <h2>Analysis Charts</h2>
+            <div class="chart-grid">
+                <img src="../exports/monthly_revenue_trend.png" 
+                     alt="Monthly Revenue Trend" 
+                     class="chart-img"
+                     onerror="this.style.display='none'">
+                <img src="../exports/top_products.png" 
+                     alt="Top Products" 
+                     class="chart-img"
+                     onerror="this.style.display='none'">
+                <img src="../exports/revenue_by_day.png" 
+                     alt="Revenue by Day" 
+                     class="chart-img"
+                     onerror="this.style.display='none'">
+                <img src="../exports/revenue_heatmap.png" 
+                     alt="Revenue Heatmap" 
+                     class="chart-img"
+                     onerror="this.style.display='none'">
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>RetailIQ — Powered by FastAPI, SQL Server, Python & Power BI</p>
+        <p class="footer-sub">
+            API: <a href="http://localhost:8000/docs" target="_blank">localhost:8000/docs</a>
+        </p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
