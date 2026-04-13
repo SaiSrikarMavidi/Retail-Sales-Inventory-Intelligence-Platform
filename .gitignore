@@ -1,0 +1,16 @@
+# Environment variables (VERY IMPORTANT)
+.env
+
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# VS Code / IDE files (optional but recommended)
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
